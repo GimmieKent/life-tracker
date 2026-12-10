@@ -1,0 +1,280 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #162032;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #082f49;
+  --success: #4ade80;
+  --danger: #f87171;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.app-container {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 1.45rem;
+}
+
+.date-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.tab-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.section-title {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row-form,
+.row-gap {
+  display: flex;
+  gap: 8px;
+}
+
+.row-form > input,
+.row-gap > input,
+.row-gap > select {
+  flex: 1;
+  min-width: 0;
+}
+
+input,
+select {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-dark);
+}
+
+.btn-secondary {
+  background: #334155;
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #1f0909;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  color: var(--success);
+}
+
+.envelope-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.envelope-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.envelope-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.envelope-amount {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.envelope-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.envelope-actions input {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 10px;
+}
+
+.envelope-actions button {
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+.item-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+}
+
+.compact-list .list-row {
+  background: var(--surface-alt);
+  padding: 10px 12px;
+}
+
+.list-row.done {
+  opacity: 0.65;
+}
+
+.routine-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding: 0;
+  min-height: 40px;
+  font-weight: 500;
+}
+
+.routine-title.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.routine-time {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.btn-icon-del {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--danger);
+}
+
+.empty-msg {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 8px 0;
+}

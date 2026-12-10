@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Life Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>Life Tracker</h1>
+        <p id="today-date" class="date-label"></p>
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <button type="button" class="tab-btn active" data-tab="routines">Routines</button>
+        <button type="button" class="tab-btn" data-tab="budget">Budget</button>
+      </nav>
+    </header>
+
+    <!-- ROUTINES & SCHEDULE SECTION -->
+    <section id="tab-routines" class="tab-panel active">
+      <form id="routine-form" class="card stack-form">
+        <input
+          type="text"
+          id="routine-title"
+          placeholder="Routine or schedule item (e.g., Practice JS)"
+          required
+        />
+        <div class="row-gap">
+          <input type="time" id="routine-time" aria-label="Scheduled time" />
+          <button type="submit" class="btn-primary">Add</button>
+        </div>
+      </form>
+
+      <ul id="routine-list" class="item-list"></ul>
+    </section>
+
+    <!-- FINANCE & ENVELOPES SECTION -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="summary-grid">
+        <div class="card stat-box">
+          <span class="stat-label">Unassigned Cash</span>
+          <strong id="unassigned-balance" class="stat-value">0.00</strong>
+        </div>
+        <div class="card stat-box">
+          <span class="stat-label">Total in Envelopes</span>
+          <strong id="envelope-total" class="stat-value">0.00</strong>
+        </div>
+      </div>
+
+      <!-- Add / Set Money -->
+      <form id="cash-form" class="card row-form">
+        <input
+          type="number"
+          id="cash-amount"
+          step="0.01"
+          min="0.01"
+          placeholder="Add money (e.g., 500)"
+          required
+        />
+        <button type="submit" class="btn-primary">+ Cash</button>
+      </form>
+
+      <!-- Create Envelope -->
+      <form id="envelope-form" class="card row-form">
+        <input
+          type="text"
+          id="envelope-name"
+          placeholder="New envelope (e.g., Food, Savings)"
+          required
+        />
+        <button type="submit" class="btn-secondary">+ Envelope</button>
+      </form>
+
+      <!-- Envelopes List -->
+      <div id="envelope-list" class="envelope-list"></div>
+
+      <!-- Log Expense -->
+      <form id="expense-form" class="card stack-form">
+        <h2 class="section-title">Log Expense</h2>
+        <input
+          type="text"
+          id="expense-note"
+          placeholder="What was it for? (e.g., Lunch)"
+          required
+        />
+        <div class="row-gap">
+          <input
+            type="number"
+            id="expense-amount"
+            step="0.01"
+            min="0.01"
+            placeholder="Amount"
+            required
+          />
+          <select id="expense-source" aria-label="Pay from">
+            <option value="__cash__">Unassigned Cash</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-danger">Record Expense</button>
+      </form>
+
+      <!-- Recent Expenses -->
+      <div class="card">
+        <h2 class="section-title">Recent Expenses</h2>
+        <ul id="expense-list" class="item-list compact-list"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
